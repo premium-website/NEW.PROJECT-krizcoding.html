@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    body {background-color: #070711;
+        color: red;
+
+    }
+    main{
+    justify-content: space-between;
+    padding:0 35%;
+    position: sticky;
+
+    }
+
+nav {
+
+        height: 70px;
+        background: #0d0d19;
+        border-bottom: 1px solid #25253b;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+}
+ .logo{
+    font-size: 25px;
+        font-weight: bold;
+        color: #a970ff;
+ }
+.logo span {
+       color: white;
+    }
+       
+nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+        transition: .3s;
+    }
+
+    nav ul li a:hover {
+        color: #a970ff;
+    }
+    .announcement {
+    overflow: hidden;
+    padding: 20px 0;
+    border-top: 2px solid #facc15;
+    border-bottom: 2px solid #facc15;
+    background: #11101e;
+}
+
+.running-text {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: runText 12s linear infinite;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.announcement span {
+    color: #facc15;
+}
+
+@keyframes runText {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+ 
+    footer {
+        text-align: center;
+        padding: 35px 20px;
+        background: #0b0b13;
+        border-top: 1px solid #242438;
+        color: #777;
+    }
+
+    footer strong {
+        color: #a970ff;
+    }
+
+
+    </style>
+</head>
+<body style="background-color:#070711;">
+    
+
+    <nav>
+
+    <div class="logo">MM2<span>SHOP</span></div>
+
+    <ul>
+        <li><a href="krizcoding.html">🏠Home</a></li>
+        <li><a href="Resources.html">🛒Resources</a></li>
+        <li><a href="Deals.html">🔥Deals</a></li>
+        <li><a href="Announcements.html">📢Announcements</a></li>
+        <li><a href="Aboutus.html">ℹ️About us</a></li>
+        
+    </ul>
+    <nav>
+        <a href="#" onclick="logout()">Log Out</a>
+    </nav>
+   </nav>
+
+<div class="announcement" id="announcement">
+
+    <div class="running-text">
+
+        📢 <span>ANNOUNCEMENT:</span>
+        🔪 New MM2 items are now available!
+        ✨ Check our shop for discounted prices and special offers!
+        🔥 Don't miss out!
+
+    </div>
+    <script>
+        function logout() {
+
+            let confirmLogout =
+                confirm("Are you sure you want to log out?");
+
+            if (confirmLogout) {
+
+                localStorage.removeItem("loggedIn");
+                localStorage.removeItem("username");
+
+                window.location.href="login.html";
+            }
+        }
+    </script>
+    <main>
+        <div class="creator-box">
+      <image src="c:\Users\Administrator\Pictures\Picture1.svg"></image>
+    
+    </div>
+
+
+    </main>
+<footer>
+
+    <p>
+        © 2026 <strong>MM2 SHOP</strong>
+    </p>
+
+    <p style="margin-top:10px;">
+        Fan-made marketplace concept. Not affiliated with Roblox.
+    </p>
+
+</footer>
+</body>
+</html>

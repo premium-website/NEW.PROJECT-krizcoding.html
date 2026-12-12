@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MM2SHOP</title>
+
+    <style>
+        body {
+            background: #050510;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        nav {
+            padding: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            background: #7c3aed;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: #a855f7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#" onclick="logout()">Log Out</a>
+    </nav>
+
+    <h1>Welcome to MM2SHOP!</h1>
+
+    <script>
+        function logout() {
+
+            let confirmLogout =
+                confirm("Are you sure you want to log out?");
+
+            if (confirmLogout) {
+
+                localStorage.removeItem("loggedIn");
+                localStorage.removeItem("username");
+
+                window.location.href = "login.html";
+            }
+        }
+    </script>
+
+</body>
+</html>

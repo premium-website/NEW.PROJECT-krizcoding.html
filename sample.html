@@ -1,0 +1,211 @@
+Here is the simple HTML, CSS, and JavaScript code for your MM2 SHOP shopping cart. You can copy and paste it into your existing website. It lets users add items, view the cart, remove items, and see the total price.
+
+```
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM2 SHOP Cart</title>
+
+<style>
+body {
+    background: #070711;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    color: #a970ff;
+    text-align: center;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.product, #cart {
+    background: #10101c;
+    border: 1px solid #292943;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.price {
+    color: #55c878;
+    font-weight: bold;
+}
+
+button {
+    background: #914cff;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #7035d8;
+}
+
+.cart-button {
+    display: block;
+    margin: auto;
+}
+
+#cart {
+    max-width: 500px;
+    margin: 25px auto;
+    display: none;
+}
+
+.cart-item {
+    border-bottom: 1px solid #292943;
+    padding: 10px 0;
+}
+
+.remove {
+    background: #e34455;
+    margin-left: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>MM2 SHOP</h1>
+
+<button class="cart-button" onclick="toggleCart()">
+    🛒 Cart (<span id="count">0</span>)
+</button>
+
+<div class="products">
+
+    <div class="product">
+        <h3>Sweet Set</h3>
+        <p class="price">₱499</p>
+        <button onclick="addToCart('Sweet Set', 499)">
+            ADD TO CART
+        </button>
+    </div>
+
+    <div class="product">
+        <h3>Constellation Set</h3>
+        <p class="price">₱699</p>
+        <button onclick="addToCart('Constellation Set', 699)">
+            ADD TO CART
+        </button>
+    </div>
+
+    <div class="product">
+        <h3>Ever Set</h3>
+        <p class="price">₱599</p>
+        <button onclick="addToCart('Ever Set', 599)">
+            ADD TO CART
+        </button>
+    </div>
+
+    <div class="product">
+        <h3>Traveller Set</h3>
+        <p class="price">₱299</p>
+        <button onclick="addToCart('Traveller Set', 299)">
+            ADD TO CART
+        </button>
+    </div>
+
+    <div class="product">
+        <h3>Snowcannon Set</h3>
+        <p class="price">₱799</p>
+        <button onclick="addToCart('Snowcannon Set', 799)">
+            ADD TO CART
+        </button>
+    </div>
+
+</div>
+
+<div id="cart">
+    <h2>🛒 Your Shopping Cart</h2>
+    <div id="items">Your cart is empty.</div>
+    <h3>Total: ₱<span id="total">0</span></h3>
+    <button onclick="checkout()">CHECKOUT</button>
+    <button onclick="toggleCart()">CLOSE CART</button>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({ name: name, price: price });
+    updateCart();
+    alert(name + " added to your cart!");
+}
+
+function updateCart() {
+    document.getElementById("count").textContent = cart.length;
+
+    let items = document.getElementById("items");
+    let total = 0;
+
+    if (cart.length === 0) {
+        items.innerHTML = "Your cart is empty.";
+    } else {
+        items.innerHTML = "";
+
+        cart.forEach((item, index) => {
+            total += item.price;
+
+            items.innerHTML += `
+                <div class="cart-item">
+                    <strong>${item.name}</strong>
+                    <span> - ₱${item.price}</span>
+                    <button class="remove"
+                        onclick="removeItem(${index})">
+                        Remove
+                    </button>
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("total").textContent =
+        total.toLocaleString("en-PH");
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function toggleCart() {
+    let panel = document.getElementById("cart");
+
+    panel.style.display =
+        panel.style.display === "block" ? "none" : "block";
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    alert(
+        "ORDER SUMMARY\n\n" +
+        cart.map(item => item.name + " - ₱" + item.price).join("\n") +
+        "\n\nTotal: ₱" + total.toLocaleString("en-PH") +
+        "\n\nDemo checkout only. No payment processed."
+    );
+}
+</script>
+
+</body>

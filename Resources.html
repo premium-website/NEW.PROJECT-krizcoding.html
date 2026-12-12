@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM2 SHOP - Resources</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #070711;
+    color: rgb(31, 116, 52);
+}
+
+nav {
+    min-height: 65px;
+    background: #0d0d19;
+    border-bottom: 1px solid #25253b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #a970ff;
+}
+
+.logo span {
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav ul a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav ul a:hover {
+    color: #a970ff;
+}
+
+.logout-link {
+    color: #a970ff;
+    text-decoration: none;
+}
+
+.section {
+    padding: 40px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    color: #999;
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 9px;
+    border: 1px solid #292943;
+    background: #11111e;
+    color: white;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: #914cff;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.product {
+    background: #10101c;
+    border: 1px solid #26263d;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+    border-color: #914cff;
+    box-shadow: 0 10px 30px #914cff20;
+}
+
+.item-image {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #292044, #11111c);
+}
+
+.item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 14px;
+}
+
+.product-info h3 {
+    margin: 7px 0;
+    font-size: 16px;
+}
+
+.rarity {
+    display: inline-block;
+    font-size: 10px;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: #7a3cff;
+    color: white;
+}
+
+.price {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.buy-btn,
+.cart-btn {
+    background: #914cff;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.buy-btn {
+    width: 100%;
+}
+
+.buy-btn:hover,
+.cart-btn:hover {
+    background: #7035d8;
+}
+
+.cart-area {
+    text-align: center;
+    margin: 25px 0 10px;
+}
+
+/* POPUP BACKGROUND */
+.cart-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .75);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.cart-overlay.open {
+    display: flex;
+}
+
+/* POPUP CART WINDOW */
+.cart-panel {
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 22px;
+    background: #10101c;
+    border: 1px solid #914cff;
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 20px 70px #000b;
+    animation: popup .2s ease-out;
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+body.cart-open {
+    overflow: hidden;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.cart-header h2 {
+    color: #a970ff;
+    font-size: 22px;
+}
+
+.cart-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.cart-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #292943;
+}
+
+.cart-item p {
+    margin: 8px 0;
+    color: #ddd;
+}
+
+.quantity-btn,
+.remove-btn {
+    padding: 7px 11px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.quantity-btn {
+    background: #914cff;
+}
+
+.remove-btn {
+    background: #ff3d5a;
+    margin-left: 5px;
+}
+
+.cart-total {
+    font-size: 21px;
+    margin: 20px 0;
+}
+
+.cart-actions {
+    display: grid;
+    gap: 10px;
+}
+
+.continue-btn {
+    background: #444;
+}
+
+.empty-message {
+    color: #aaa;
+    padding: 15px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 28px 20px;
+    background: #0b0b13;
+    border-top: 1px solid #242438;
+    color: #777;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #a970ff;
+}
+
+footer p + p {
+    margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 14px 4%;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    .section {
+        padding: 30px 4%;
+    }
+
+    .products {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    }
+
+    .item-image {
+        height: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MM2<span>SHOP</span></div>
+
+    <ul>
+        <li><a href="krizcoding.html">🏠 Home</a></li>
+        <li><a href="Resources.html">🛒 Resources</a></li>
+        <li><a href="Deals.html">🔥 Deals</a></li>
+        <li><a href="Announcements.html">📢 Announcements</a></li>
+        <li><a href="Aboutus.html">ℹ️ About us</a></li>
+    </ul>
+
+    <a class="logout-link" href="#" onclick="logout(event)">Log Out</a>
+</nav>
+
+<section class="section" id="Resources">
+
+    <div class="section-title">
+        <h1>Featured Items</h1>
+        <p>Browse our available collection</p>
+    </div>
+
+    <div class="search-container">
+        <input
+            type="text"
+            id="search"
+            placeholder="🔍 Search your favorite item..."
+            oninput="searchItems()">
+    </div>
+
+    <div class="products">
+
+        <div class="product" data-name="sweet set">
+            <div class="item-image">
+                <img src="c:\Users\Administrator\Pictures\Picture7.png"
+                     alt="Sweet Set"
+                     onerror="this.style.display='none'">
+            </div>
+            <div class="product-info">
+                <span class="rarity">GODLY</span>
+                <h3>Sweet Set</h3>
+                <div class="price">₱499</div>
+                <button class="buy-btn"
+                    onclick="addToCart('Sweet Set', 499)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-name="constellation set">
+            <div class="item-image">
+                <img src="c:\Users\Administrator\Pictures\Picture1.png"
+                     alt="Constellation Set"
+                     onerror="this.style.display='none'">
+            </div>
+            <div class="product-info">
+                <span class="rarity">ANCIENT</span>
+                <h3>Constellation Set</h3>
+                <div class="price">₱699</div>
+                <button class="buy-btn"
+                    onclick="addToCart('Constellation Set', 699)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-name="ever set">
+            <div class="item-image">
+                <img src="c:\Users\Administrator\Pictures\Picture6.png"
+                     alt="Ever Set"
+                     onerror="this.style.display='none'">
+            </div>
+            <div class="product-info">
+                <span class="rarity">GODLY</span>
+                <h3>Ever Set</h3>
+                <div class="price">₱599</div>
+                <button class="buy-btn"
+                    onclick="addToCart('Ever Set', 599)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-name="traveller set">
+            <div class="item-image">
+                <img src="c:\Users\Administrator\Pictures\Picture10.png"
+                     alt="Traveller Set"
+                     onerror="this.style.display='none'">
+            </div>
+            <div class="product-info">
+                <span class="rarity">LEGENDARY</span>
+                <h3>Traveller Set</h3>
+                <div class="price">₱299</div>
+                <button class="buy-btn"
+                    onclick="addToCart('Traveller Set', 299)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product" data-name="snowcannon set">
+            <div class="item-image">
+                <img src="c:\Users\Administrator\Pictures\Picture9.png"
+                     alt="Snowcannon Set"
+                     onerror="this.style.display='none'">
+            </div>
+            <div class="product-info">
+                <span class="rarity">CHROMA</span>
+                <h3>Snowcannon Set</h3>
+                <div class="price">₱799</div>
+                <button class="buy-btn"
+                    onclick="addToCart('Snowcannon Set', 799)">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CART BUTTON -->
+    <div class="cart-area">
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 View Cart (<span id="cartCount">0</span>)
+        </button>
+    </div>
+
+</section>
+
+<!-- CENTER POPUP CART -->
+<div class="cart-overlay" id="cartOverlay"
+     onclick="overlayClick(event)" aria-hidden="true">
+
+    <div class="cart-panel" role="dialog"
+         aria-modal="true" aria-labelledby="cartTitle">
+
+        <div class="cart-header">
+            <h2 id="cartTitle">🛒 Your Shopping Cart</h2>
+            <button class="cart-close"
+                    onclick="toggleCart(false)"
+                    aria-label="Close cart">&times;</button>
+        </div>
+
+        <div id="cartItems">
+            <p class="empty-message">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-total">
+            <strong>Total: ₱<span id="cartTotal">0</span></strong>
+        </div>
+
+        <div class="cart-actions">
+            <button class="buy-btn" onclick="checkout()">
+                CHECKOUT
+            </button>
+
+            <button class="buy-btn continue-btn"
+                    onclick="toggleCart(false)">
+                CONTINUE SHOPPING
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 <strong>MM2 SHOP</strong></p>
+    <p>Fan-made marketplace concept. Not affiliated with Roblox.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: Number(price),
+            quantity: 1
+        });
+    }
+
+    updateCart();
+    alert(name + " added to your cart!");
+}
+
+function updateCart() {
+    const count = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+    );
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("cartTotal").textContent =
+        total.toLocaleString("en-PH");
+
+    const cartItems = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p class="empty-message">Your cart is empty.</p>';
+        return;
+    }
+
+    cartItems.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+            <strong>${escapeHTML(item.name)}</strong>
+
+            <p>
+                ₱${item.price.toLocaleString("en-PH")}
+                × ${item.quantity}
+                = ₱${(item.price * item.quantity)
+                    .toLocaleString("en-PH")}
+            </p>
+
+            <button class="quantity-btn"
+                onclick="changeQuantity(${index}, -1)">−</button>
+
+            <button class="quantity-btn"
+                onclick="changeQuantity(${index}, 1)">+</button>
+
+            <button class="remove-btn"
+                onclick="removeItem(${index})">Remove</button>
+        </div>
+    `).join("");
+}
+
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function changeQuantity(index, amount) {
+    if (!cart[index]) return;
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function toggleCart(forceOpen) {
+    const overlay = document.getElementById("cartOverlay");
+
+    const shouldOpen = typeof forceOpen === "boolean"
+        ? forceOpen
+        : !overlay.classList.contains("open");
+
+    overlay.classList.toggle("open", shouldOpen);
+    overlay.setAttribute("aria-hidden", String(!shouldOpen));
+    document.body.classList.toggle("cart-open", shouldOpen);
+
+    if (shouldOpen) updateCart();
+}
+
+function overlayClick(event) {
+    if (event.target === document.getElementById("cartOverlay")) {
+        toggleCart(false);
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        toggleCart(false);
+    }
+});
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    const summary = cart.map(item =>
+        item.name + " x" + item.quantity +
+        " — ₱" + (item.price * item.quantity).toLocaleString("en-PH")
+    ).join("\n");
+
+    alert(
+        "MM2 SHOP - ORDER SUMMARY\n\n" +
+        summary +
+        "\n\nTotal: ₱" + total.toLocaleString("en-PH") +
+        "\n\nDemo checkout only. No real payment was processed."
+    );
+}
+
+function searchItems() {
+    const search = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    document.querySelectorAll(".product").forEach(product => {
+        product.style.display =
+            product.dataset.name.includes(search) ? "" : "none";
+    });
+}
+
+function logout(event) {
+    event.preventDefault();
+
+    if (confirm("Are you sure you want to log out?")) {
+        localStorage.removeItem("loggedIn");
+        localStorage.removeItem("username");
+        window.location.href = "login.html";
+    }
+}
+
+updateCart();
+</script>
+
+</body>
+</html>

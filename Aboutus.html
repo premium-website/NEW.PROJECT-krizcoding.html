@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    body {background-color: #070711;
+        color: rgb(60, 235, 8);
+
+    }
+nav {
+        height: 70px;
+        background: #0d0d19;
+        border-bottom: 1px solid #25253b;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+}
+ .logo{
+    font-size: 25px;
+        font-weight: bold;
+        color: #a970ff;
+ }
+.logo span {
+       color: white;
+    }
+       
+nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+        transition: .3s;
+    }
+
+    nav ul li a:hover {
+        color: #a970ff;
+    }
+
+    .cart-btn {
+        background: #8d4cff;
+        border: none;
+        color: white;
+        padding: 11px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .cart-btn:hover {
+        background: #7035d8;
+    }
+
+table{
+    background-color: rgb(54, 109, 161);
+}
+    </style>
+</head>
+<body>
+    <nav>
+    <div class="logo">MM2<span>SHOP</span></div>
+
+    <ul>
+        <li><a href="krizcoding.html">🏠Home</a></li>
+        <li><a href="Resources.html">🛒Resources</a></li>
+        <li><a href="Deals.html">🔥Deals</a></li>
+        <li><a href="Announcements.html">📢Announcements</a></li>
+        <li><a href="Aboutus.html">ℹ️About us</a></li>
+        
+    </ul>
+    <nav>
+        <a href="#" onclick="logout()">Log Out</a>
+    </nav>
+</nav>
+
+<section class="creators">
+  <h2>Meet the Creators</h2>
+  <p class="subtitle">The team behind our MM2 Shop</p>
+
+  <div class="creator-container">
+
+    
+    <div class="creator-box">
+      <img src="c:\Users\Administrator\Pictures\Picture13.jpg"> 
+      <h3>Kriz Pepito</h3>
+      <h3><b></b>Owner</h3>
+      <p>Responsible for Selling Items in the website and its shop.</p>
+    </div>
+
+    
+    <div class="creator-box">
+      <img src="c:\Users\Administrator\Pictures\Picture14.jpg">
+      <h3>Meizza Tormis</h3>
+      <h3><b>Co-Owner</b></h3>
+      <p>Manages the MM2 items, prices, and special offers.</p>
+    </div>
+
+    
+    <div class="creator-box">
+      <img src="c:\Users\Administrator\Pictures\Picture18.jpg">
+      <h3>Kenneth Villeta</h3>
+      <h3><b></b>Marketing Manager</h3>
+      <p>Creates content and updates for the MM2 shop.</p>
+    </div>
+
+    
+    <div class="creator-box">
+      <img src="c:\Users\Administrator\Pictures\Picture17.jpg">
+      <h3>Kent Villarmino</h3>
+      <h3><b></b>Graphic Designer/Coder</h3>
+      <p>Handles the website's HTML, CSS, and Design functionality.</p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.creators {
+  text-align: center;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.creators h2 {
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 25px;
+}
+
+.creator-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.creator-box {
+  width: 220px;
+  background: #111;
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #333;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+.creator-box:hover {
+  transform: translateY(-8px);
+  border-color: #ffcc00;
+}
+
+.creator-box img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ffcc00;
+}
+
+.creator-box h3 {
+  color: #ffcc00;
+  margin: 15px 0 8px;
+}
+
+.creator-box p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+ 
+    footer {
+        text-align: center;
+        padding: 35px 20px;
+        background: #0b0b13;
+        border-top: 1px solid #242438;
+        color: #777;
+    }
+
+    footer strong {
+        color: #a970ff;
+    }
+</style>
+<script>
+        function logout() {
+
+            let confirmLogout =
+                confirm("Are you sure you want to log out?");
+
+            if (confirmLogout) {
+
+                localStorage.removeItem("loggedIn");
+                localStorage.removeItem("username");
+
+                window.location.href="login.html";
+            }
+        }
+    </script>
+    
+<footer>
+
+    <p>
+        © 2026 <strong>MM2 SHOP</strong>
+    </p>
+
+    <p style="margin-top:10px;">
+        Fan-made marketplace concept. Not affiliated with Roblox.
+    </p>
+
+</footer>
+    
+</body>
+</html>

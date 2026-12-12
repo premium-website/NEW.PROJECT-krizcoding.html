@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    body {background-color: #070711;
+        color: rgb(40, 160, 168);
+
+    }
+nav {
+        height: 70px;
+        background: #0d0d19;
+        border-bottom: 1px solid #25253b;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+}
+.logo {
+        font-size: 25px;
+        font-weight: bold;
+        color: #a970ff;
+
+}
+ .logo span {
+        color: white;
+    }
+       
+nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+        transition: .3s;
+    }
+
+    nav ul li a:hover {
+        color: #a970ff;
+    }
+
+    .cart-btn {
+        background: #8d4cff;
+        border: none;
+        color: white;
+        padding: 11px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .cart-btn:hover {
+        background: #7035d8;
+    }
+
+
+.hero{  
+    text-align:center;
+    padding:50px 20px;
+}
+.hero h1{font-size:40px}
+.hero span{color:#e90a0a}
+
+.items{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    background:#1d4e1b;
+    border:1px solid #3369af;
+    padding:20px;
+    width:200px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.sale{
+    color:#ff4444;
+    font-weight:bold;
+}
+
+.old{
+    color:#777;
+    text-decoration:line-through;
+}
+
+.price{
+    color:#ff4444;
+    font-size:20px;
+    font-weight:bold;
+}
+
+button{
+    background:#e53935;
+    color:white;
+    border:0;
+    padding:10px 25px;
+    border-radius:5px;
+    cursor:pointer;
+}
+ /* FOOTER */
+    footer {
+        text-align: center;
+        padding: 25px 450px;
+        background: #0b0b13;
+        border-top: 1px solid #242438;
+        color: #777;
+    }
+
+    footer strong {
+        color: #a970ff;
+    }
+</style>
+</head>
+
+</style>
+</head>
+<body style="background-color:#070711;">
+
+    
+<!-- NAVIGATION -->
+<nav>
+    
+    <div class="logo">MM2<span>SHOP</span></div>
+
+    <ul>
+        <li><a href="krizcoding.html">🏠Home</a></li>
+        <li><a href="Resources.html">🛒Resources</a></li>
+        <li><a href="#Deals">🔥Deals</a></li>
+        <li><a href="Announcements.html">📢Announcements</a></li>
+        <li><a href="Aboutus.html">ℹ️About us</a></li>
+        
+    </ul>
+    <nav>
+        <a href="#" onclick="logout()">Log Out</a>
+    </nav>
+</nav>
+<div>
+    <div class="hero">
+    <h1>🔥 Special <span>Offers</span></h1>
+    <p>Get your favorite MM2 items at discounted prices!</p>
+    
+</div>
+
+<div class="items">
+
+<div class="card">
+    <h2>Heartblade</h2>
+    <p class="sale">-35% OFF</p>
+    <p class="old">₱900</p>
+    <p class="price">₱585</p>
+    <button onclick="buyItem('Heartblade',585)">BUY</button> 
+</div>
+
+<div class="card">
+    <h2>Chroma Luger</h2>
+    <p class="sale">-25% OFF</p>
+    <p class="old">₱800</p>
+    <p class="price">₱600</p>
+    <button onclick="buyItem('Chroma Luger',600)">BUY</button>
+</div>
+
+<div class="card">
+    <h2>Deathshard</h2>
+    <p class="sale">-15% OFF</p>
+    <p class="old">₱400</p>
+    <p class="price">₱340</p>
+    <button onclick="buyItem('Deathshard',340)">BUY</button>
+</div>
+
+<div class="card">
+    <h2>Heartblade</h2>
+    <p class="sale">-35% OFF</p>
+    <p class="old">₱900</p>
+    <p class="price">₱585</p>
+    <button onclick="buyItem('Heartblade',585)">BUY</button> 
+</div>
+
+<div class="card">
+    <h2>Heartblade</h2>
+    <p class="sale">-35% OFF</p>
+    <p class="old">₱900</p>
+    <p class="price">₱585</p>
+    <button onclick="buyItem('Heartblade',585)">BUY</button> 
+</div>
+
+
+<script>
+let total = 0;
+
+function buyItem(item, price) {
+  let cart = document.getElementById("cartItems");
+
+  let newItem = document.createElement("p");
+  newItem.innerHTML = item + " - ₱" + price;
+
+  cart.appendChild(newItem);
+
+  total += price;
+  document.getElementById("total").textContent = total;
+}
+function buy(item){
+    alert("You selected " + item + "!");
+}
+</script>
+<script>
+        function logout() {
+
+            let confirmLogout =
+                confirm("Are you sure you want to log out?");
+
+            if (confirmLogout) {
+
+                localStorage.removeItem("loggedIn");
+                localStorage.removeItem("username");
+
+                window.location.href="login.html";
+            }
+        }
+    </script>
+    <!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 <strong>MM2 SHOP</strong>
+    </p>
+
+    <p style="margin-top:10px;">
+        Fan-made marketplace concept. Not affiliated with Roblox.
+    </p>
+
+</footer>
+</body>
+</html>

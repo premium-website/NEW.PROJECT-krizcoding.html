@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM2 Vault | Gaming Marketplace</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background: #070711;
+        color: white;
+        
+    }
+
+    nav {
+        height: 70px;
+        background: #0d0d19;
+        border-bottom: 1px solid #25253b;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 7%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .logo {
+        font-size: 25px;
+        font-weight: bold;
+        color: #a970ff;
+    }
+
+    .logo span {
+        color: white;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    nav ul li a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 15px;
+        transition: .3s;
+    }
+
+    nav ul li a:hover {
+        color: #a970ff;
+    }
+
+    .cart-btn {
+        background: #8d4cff;
+        border: none;
+        color: white;
+        padding: 11px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .cart-btn:hover {
+        background: #7035d8;
+    }
+
+
+    .hero {
+        min-height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 70px 20px;
+        background:
+            radial-gradient(circle at center, #35165e 0%, #111020 35%, #070711 70%);
+    }
+
+    .hero-content {
+        max-width: 850px;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 25px #9d5cff;
+    }
+
+    .hero h1 span {
+        color: #a970ff;
+    }
+
+    .hero p {
+        color: #bbb;
+        font-size: 18px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 14px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .primary-btn {
+        background: #914cff;
+        color: white;
+    }
+
+    .secondary-btn {
+        border: 1px solid #914cff;
+        color: white;
+    }
+
+    .primary-btn:hover {
+        background: #7034d8;
+    }
+
+    .secondary-btn:hover {
+        background: #914cff;
+    }
+
+    
+    .section {
+        padding: 60px 7%;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+
+    .section-title p {
+        color: #999;
+    }
+
+    
+    .search-container {
+        max-width: 600px;
+        margin: 0 auto 35px;
+    }
+
+    .search-container input {
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 10px;
+        border: 1px solid #292943;
+        outline: none;
+        background: #11111e;
+        color: white;
+        font-size: 15px;
+    }
+
+    .search-container input:focus {
+        border-color: #914cff;
+        box-shadow: 0 0 15px #914cff33;
+    }
+
+   
+
+    
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .feature {
+        text-align: center;
+        padding: 30px 20px;
+        background: #10101c;
+        border: 1px solid #26263d;
+        border-radius: 12px;
+    }
+
+    .feature-icon {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .feature h3 {
+        margin-bottom: 10px;
+    }
+
+    .feature p {
+        color: #999;
+        line-height: 1.5;
+    }
+
+   
+
+    
+    footer {
+        text-align: center;
+        padding: 35px 20px;
+        background: #0b0b13;
+        border-top: 1px solid #242438;
+        color: #777;
+    }
+
+    footer strong {
+        color: #a970ff;
+    }
+</style>
+</head>
+
+<body>
+
+
+<nav>
+    <div class="logo">MM2<span>SHOP</span></div>
+
+    <ul>
+        <li><a href="#home">🏠Home</a></li>
+        <li><a href="Resources.html">🛒Resources</a></li>
+        <li><a href="Deals.html">🔥Deals</a></li>
+        <li><a href="Announcements.html">📢Announcements</a></li>
+        <li><a href="Aboutus.html">
+            About us</a></li>
+        
+    </ul>
+    <nav>
+        <a href="#" onclick="logout()">Log Out</a>
+    </nav>
+    <script>
+        function logout() {
+
+            let confirmLogout =
+                confirm("Are you sure you want to log out?");
+
+            if (confirmLogout) {
+
+                localStorage.removeItem("loggedIn");
+                localStorage.removeItem("username");
+
+                window.location.href="login.html";
+            }
+        }
+    </script>
+
+</nav>
+
+
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <h1>
+            THE <span>MM2</span> SHOP   
+        </h1>
+
+        <p>
+            Discover rare items, legendary weapons and exclusive
+            collections in our gaming marketplace.
+        </p>
+
+
+    </div>
+</section>
+ 
+</section>
+
+
+<section class="section" id="features">
+
+    <div class="section-title">
+        <h2>Why MM2 SHOP?</h2>
+        <p>A simple marketplace concept for gamers</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast Service</h3>
+            <p>
+                Simple ordering and fast communication
+                between buyers and sellers.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔐</div>
+            <h3>Secure</h3>
+            <p>
+                We prioritize safe transactions and
+                responsible for item we sell.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💎</div>
+            <h3>Rare Items</h3>
+            <p>
+                Browse different item categories and
+                collections.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">⭐</div>
+            <h3>Trusted Sellers</h3>
+            <p>
+                here our trusted sellers.
+               <br>
+                👤John Kriz B. Pepito 
+                <br>
+                👤Reign Meizza Tormis
+               <br>
+                👤John Kenneth Villeta
+                <br>
+                👤 Kent Harven VIllarmino 
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 <strong>MM2 SHOP</strong>
+    </p>
+
+    <p style="margin-top:10px;">
+        Fan-made marketplace concept. Not affiliated with Roblox.
+    </p>
+
+</footer>
+</body>
+</html>
